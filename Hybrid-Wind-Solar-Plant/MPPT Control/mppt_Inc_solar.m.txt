@@ -1,0 +1,45 @@
+function D = mppt_inc_co(V, I)
+persistent V_prev I_prev D_prev
+
+if isempty(D_prev)
+    V_prev = V;
+    I_prev = I;
+    D_prev = 0.7; 
+end
+% step for duty cycle
+deltaD = 0.002;
+
+% Incremental changes
+dV = V - V_prev ;
+dI = I - I_prev ;
+
+%incremental conductance logic
+
+if dV == 0
+    if dI == 0
+        D = D_prev;
+    elseif dI > 0
+        D = D_prev - deltaD; %increasing Vpv
+    else
+        D = D_prev + deltaD; %Decrease Vpv
+    end
+else
+    if (dI/dV) == (-I/V)
+        D = D_prev ;
+    elseif (dI/dV) > (-I/V)
+        D = D_prev - deltaD;
+    else
+        D = D_prev + deltaD;
+    end
+end
+
+% Duty cycle limits
+D = max(0.05, min(0.9, D));
+
+%storing previous values
+
+V_prev = V;
+I_prev = I;
+D_prev = D;
+
+end

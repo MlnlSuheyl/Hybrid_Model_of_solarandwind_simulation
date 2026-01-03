@@ -1,0 +1,21 @@
+function D = mppt_po(V,I)
+
+persistent Vp Pp Dp
+
+if isempty(Vp)
+    Vp = 0; Pp = 0; Dp = 0;
+end
+
+P = V*I;
+if P > Pp
+    D = Dp + 0.002;
+else
+    D = Dp - 0.002;
+end
+
+D = max(min(D, 0.9),0.1);
+Vp = V;
+Pp = P;
+Dp = D;
+
+end
