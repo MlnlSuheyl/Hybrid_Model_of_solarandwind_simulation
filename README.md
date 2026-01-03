@@ -13,6 +13,10 @@ This Project models a grid-connected hybrid wind and solar power plant
 - Simulink
 - Simscape Electrical
 
+## How to Run
+- Click on the simulation file of .slx extension
+- Then set a time period of 0.5 secs and Run
+
 ## Author
 << Mohammed Suheyl >>
   
